@@ -8,7 +8,12 @@
     "scheme": "appcleaner",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "bundleIdentifier": "com.appcleaner.mobile",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Necesitamos acceder a tus fotos para encontrar duplicados, similares y fotos borrosas que puedas liberar.",
+        "NSPhotoLibraryAddUsageDescription": "Necesitamos permiso para borrar las fotos que elijas eliminar una vez respaldadas."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -18,10 +23,6 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
-    },
-    "web": {
-      "output": "static",
-      "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
       "expo-router",

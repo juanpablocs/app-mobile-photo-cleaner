@@ -1,0 +1,13 @@
+allowBuilds:
+  unrs-resolver: false
+patchedDependencies:
+  expo-modules-jsi@57.0.1: patches/expo-modules-jsi@57.0.1.patch
+overrides:
+  # jest-expo (via @react-native/jest-preset) pulls jest-environment-node@29,
+  # which is incompatible with jest-runtime@30's jest-mock API. Force one version.
+  jest-environment-node: 30.4.1
+  jest-mock: 30.4.1
+  # The dependency graph resolves @babel/core to the newly-released 8.x by default,
+  # but react-native-worklets' Babel plugin (used by Reanimated) doesn't support it yet.
+  # Everything else in the tree accepts ^7, so pin the whole tree to 7.x.
+  '@babel/core': ^7.27.4
